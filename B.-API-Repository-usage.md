@@ -12,3 +12,28 @@
 | findOne(*predicate*)           | ❌    | ✔️    | Same as above but only return one result that match your predicate                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | computeTop(topK, *comparator*) | ❌    | ✔️    | Stream all your entities and compute a top, useful for doing ranking (for example `.computeTopAsync(10, (o1, o2) -> o2.getScore() - o1.getScore())` to return top10 by score)                                                                                                                                                                                                                                                                                                                     |
 | deleteAll()                    | ✔️   | ✔️    | Truncate your collection                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+
+### Exception handling
+All throwed exception will be wrapped as `NDatabaseException`and are runtime exceptions. You can catch more specific exception if it's required (see here). The way exceptions are handled will be different between sync and async.
+
+If you want to handle an exception **__asynchronously__**, you have two ways to consume the exception if the async task ended exceptionally
+```
+repository.getAsync(player.getUUID())
+        .thenSync((playerDTO, throwable) -> {
+            if(throwable != null) {
+                // an exception occurred in the async thread
+                // handle your exception here
+                player.kickPlayer("an error occurred while loading your profile, please try again later.");
+                return;
+            }
+            loadPlayerInventory(player, playerDTO);
+        });
+```
+If handling the exception is not critical or required, you can choose to ignore it by using the monoConsumer lambda version. NDatabase will catch the exception in the async thread for you and print the error message. Note that your callback won't be called if there is an exception.
+```
+repository.getAsync(player.getUUID())
+        .thenSync((playerDTO) -> {
+            // If there is an exception, this callback will not be called
+            loadPlayerInventory(player, playerDTO);
+        });
+```
