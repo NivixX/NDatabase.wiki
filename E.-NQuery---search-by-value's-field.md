@@ -39,8 +39,15 @@ To do that, you just have to add a @Indexed annotation above the target field an
 
 Once your fields are indexed properly, you can query your model using your `Repository` reference and a `NQuery`
 
-> Get a player by his discordId
+> Example 1 : Get a player by his discord id
 
 ```java
-repository.findOne(NQuery.predicate("$.discordId >= 3432487284963298"));
+repository.findOne(NQuery.predicate("$.discordId == 3432487284963298"));
 ```
+
+> Example 2 : Get best players, which have score >= 100 or a specific discord id
+```java
+List<PlayerEntity> bestPlayers = repository.find(NQuery.predicate("$.statistics.score >= 100 || $.discordId = 3432487284963298"));
+```
+
+You probably noticed
