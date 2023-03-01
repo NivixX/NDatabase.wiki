@@ -47,11 +47,11 @@ repository.findOne(NQuery.predicate("$.discordId == 3432487284963298"));
 
 > Example 2 : Get best players, which have score >= 100 or a specific discord id
 ```java
-List<PlayerEntity> bestPlayers = repository.find(NQuery.predicate("$.statistics.score >= 100 || $.discordId = 3432487284963298"));
+List<PlayerData > bestPlayers = repository.find(NQuery.predicate("$.statistics.score >= 100 || $.discordId = 3432487284963298"));
 ```
 
 Your `NQuery` is actually a Boolean expression in the same fashion as in Java
 - start with `$.` to select the root object, and than concat the path of your desired field
 - apply operators (same as in Java) to these fields, you can use everything including `> >= == < <= && || ( ) !=`
 
-Your predicate will be parsed into a boolean expression tree and then converted into a query into your target database type (either SQL query or MongoDB query)
+Your predicate will be parsed into a boolean expression tree and then converted into a query of your target database type (either SQL query or MongoDB query)
