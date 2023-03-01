@@ -1,5 +1,3 @@
-
-## Installation QuickStart usage
 ### Run the NDatabase plugin (Bukkit / Spigot)
 1. Put the NDatabase plugin in your `/plugins` folder. You can build the jar yourself or download the latest release [HERE](https://github.com/NivixX/NDatabase/releases)
 2. (Optional) start your server and edit your `/plugins/NDatabase/config.yml` as your needs and what database your are using. By default, the configuration is set to a `SQLITE` implementation, so this is very useful if you want to develop your plugin without deploying a database.
@@ -128,3 +126,12 @@ Behind the scene, NDatabase will convert your object to a JSON, it's optional, b
 Last but not least, you can embed other objects inside your data model. 
 Every object **must** be `Serializable`, so for instance, you cannot store a `Bukkit.Location` object as it is linked to your minecraft server domains context, which is volatile. 
 I recommend you to check the [Data model design best practices](#async-to-sync) section to know best practices and *domain<>dto* separation.
+
+
+```java
+Repository<UUID, PlayerStats> repository = NDatabase.api().getOrCreateRepository(PlayerStats.class);
+```
+
+You can now use your `repository` for all your CRUD operations and queries. You don't have to create any repository class yourself.
+See repository usage :
+[Repository api usage](https://github.com/NivixX/NDatabase/wiki/B.-API-Repository-usage)
