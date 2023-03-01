@@ -54,4 +54,4 @@ Your `NQuery` is actually a Boolean expression in the same fashion as in Java
 - start with `$.` to select the root object, and than concat the path of your desired field
 - apply operators (same as in Java) to these fields, you can use everything including `> >= == < <= && || ( ) !=`
 
-Your predicate will be parsed into a boolean expression tree and then converted into a query into your target database type.
+Your predicate will be parsed into a boolean expression tree and then converted into a query into your target database type (either SQL query or MongoDB query)
