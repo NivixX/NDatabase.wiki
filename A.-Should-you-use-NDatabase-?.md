@@ -12,7 +12,7 @@ A key-value store works similary to a Map, you can store your data object given 
 
 **The biggest advantage of using a key-value store** is the fast development rapidity. You basicaly just have to create a class which extends NEntity and you're done with your database management. In my own server, I had to create a lot of new plugins in a very short time, spending time to configure and setup a relational database always took me a big portion of the time, so that's why I decided to create this project for my own server and share it.
 
-**The biggest disadvantage** of using a key-value store is that you cannot retrieve and query your data by using a value property, thus you would need to retrieve your entire "HashMap" and filter the values youtself, which is not effecient. **However **NDatabase have a special mechanism in order to **index **your key-value store and query it given value's properties predicate.
+**The biggest disadvantage** of using a key-value store is that you cannot retrieve and query your data by using a value property, thus you would need to retrieve your entire "HashMap" and filter the values youtself, which is not effecient. **However** NDatabase have a special mechanism in order to **index** your key-value store and query it given value's properties predicate.
 
 If you have a very large project and need a strongly relational database with complex queries, an ORM like **Hibernate** will suit better but is take more time to develop and maintain.
 
