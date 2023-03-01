@@ -7,6 +7,7 @@ But the downside of it is that you have not a full control of what you can do in
 
 ## What is a key-value store ? 
 ![](https://i.imgur.com/gHG9lhY.png)
+
 A key-value store works similary to a Map, you can store your data object given a key and access your data directly O(1) with the key.
 
 Using a key-value store have some pros and cons, so depending on your projects you would prefer using a key-value store over a traditional relational database and vice-versa.
