@@ -17,4 +17,4 @@ Read more about [How key-value store are indexed and NQuery](https://github.com/
 
 If you have a very large project and need a strongly relational database with complex queries, an ORM like **Hibernate** will suit better but is take more time to develop and maintain.
 
-Thus the choice of using a key-value store depends on if you do need more complex queries in your plugins. Note that in the case where you really need to index a specific field, you can still create another key-value store and use the field's value as key.L
+Thus the choice of using a key-value store depends on if you do need more complex queries in your plugins. Note that in the case where you really need to index a specific field, you can still create another key-value store and use the field's value as key.
