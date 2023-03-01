@@ -127,6 +127,7 @@ Last but not least, you can embed other objects inside your data model.
 Every object **must** be `Serializable`, so for instance, you cannot store a `Bukkit.Location` object as it is linked to your minecraft server domains context, which is volatile. 
 I recommend you to check the [Data model design best practices](#async-to-sync) section to know best practices and *domain<>dto* separation.
 
+### It's done and ready to use !
 
 ```java
 Repository<UUID, PlayerStats> repository = NDatabase.api().getOrCreateRepository(PlayerStats.class);
