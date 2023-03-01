@@ -1,1 +1,1 @@
-test
+[Should you use NDatabase ?](https://github.com/NivixX/NDatabase/wiki/A.-Should-you-use-NDatabase-%3F)
