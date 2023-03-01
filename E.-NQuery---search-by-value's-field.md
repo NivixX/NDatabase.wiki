@@ -36,3 +36,11 @@ In this example, we want to index the `discordId`of the player and his playersta
 To do that, you just have to add a @Indexed annotation above the target field and NDatabase will index this field for you.
 
 ## Use index to query your model
+
+Once your fields are indexed properly, you can query your model using your `Repository` reference and a `NQuery`
+
+> Get a player by his discordId
+
+```java
+repository.findOne(NQuery.predicate("$.discordId >= 3432487284963298"));
+```
