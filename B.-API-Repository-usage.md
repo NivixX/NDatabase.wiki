@@ -30,7 +30,7 @@ repository.getAsync(player.getUUID())
         });
 ```
 If handling the exception is not critical or required, you can choose to ignore it by using the monoConsumer lambda version. NDatabase will catch the exception in the async thread for you and print the error message. Note that your callback won't be called if there is an exception.
-```
+```java
 repository.getAsync(player.getUUID())
         .thenSync((playerDTO) -> {
             // If there is an exception, this callback will not be called
