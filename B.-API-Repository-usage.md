@@ -1,3 +1,10 @@
+## Get a repository for your datamodel
+
+```java
+Repository<UUID, YourData> repository = NDatabase.api().getOrCreateRepository(YourData.class);
+```
+
+## All methods exposed in repository
 
 | repository.\<method-name>      | Sync | Async | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |--------------------------------|------|-------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -13,7 +20,7 @@
 | computeTop(topK, *comparator*) | ❌    | ✔️    | Stream all your entities and compute a top, useful for doing ranking (for example `.computeTopAsync(10, (o1, o2) -> o2.getScore() - o1.getScore())` to return top10 by score)                                                                                                                                                                                                                                                                                                                     |
 | deleteAll()                    | ✔️   | ✔️    | Truncate your collection                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
-### Exception handling
+## Exception handling
 All throwed exception will be wrapped as `NDatabaseException`and are runtime exceptions. You can catch more specific exception if it's required (see here). The way exceptions are handled will be different between sync and async.
 
 If you want to handle an exception **__asynchronously__**, you have two ways to consume the exception if the async task ended exceptionally
