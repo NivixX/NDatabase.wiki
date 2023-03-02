@@ -26,7 +26,7 @@ Repository<UUID, YourData> repository = NDatabase.api().getOrCreateRepository(Yo
 All throwed exception will be wrapped as `NDatabaseException`and are runtime exceptions. You can catch more specific exception if it's required (see here). The way exceptions are handled will be different between sync and async.
 
 If you want to handle an exception **__asynchronously__**, you have two ways to consume the exception if the async task ended exceptionally
-```
+```java
 repository.getAsync(player.getUUID())
         .thenSync((playerDTO, throwable) -> {
             if(throwable != null) {
