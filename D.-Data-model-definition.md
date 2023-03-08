@@ -74,3 +74,8 @@ This custom deserializer read your json, extract the worldName and retrieve the 
 **Final step**
 finally, you can add a World object in your NEntity and specify your serializer and deserializer !
 ```java
+@JsonSerialize(using = WorldSerializer.class)
+@JsonDeserialize(using = WorlDeserializer.class)
+@JsonProperty("currentWorld")
+private org.bukkit.World currentWorld;
+```
