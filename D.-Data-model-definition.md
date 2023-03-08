@@ -27,10 +27,10 @@ Key-value store and document oriented database are way less strict regarding the
 * **Primitive types** such as `int`, `short`, String, ...
 * **Embedded objects**: you can store another objects or sub-objects inside your NEntity
 * `List` of objects (everything will be converted into a json array)
-* **Complex non serializable objects** by using JsonSerializer
+* **More complex non serializable objects** such as HashMap by using JsonSerializer
 
 ## What NEntity cannot contains ?
 
-## Data model <-> Bukkit Domain separation
-
 ## Custom JSON serializer for bukkit objects
+
+## Data model <-> Bukkit Domain separation
