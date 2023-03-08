@@ -5,6 +5,15 @@ With NDatabase, you can automatically index multiple properties using the `@Inde
 
 But if you use a **relational database** such as MySQL, the data structure doesn't support field index natively. However NDatabase will use **denormalization** mecanism in order to index your field.
 
+Lets say you have a `NEntity` with this data structure :
+```
+PlayerData
+|-Statistics
+---kill
+---death
+---score
+|-DiscordId
+```
 ![MySQL denormalization](https://i.imgur.com/VfFaY5w.png)
 
 When you add the `@Indexed` annotation to a field of your `NEntity`. NDatabase will denormalize your field into an additional column using `GENERATED COLUMNS` (or virtual columns), these new columns are indexed so you can query them efficiently.
