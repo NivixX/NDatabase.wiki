@@ -27,10 +27,14 @@ Key-value store and document oriented database are way less strict regarding the
 * **Primitive types** such as `int`, `short`, String, ...
 * **Embedded objects**: you can store another objects or sub-objects inside your NEntity
 * `List` of objects (everything will be converted into a json array)
-* **More complex non serializable objects** such as HashMap by using JsonSerializer
+* **More complex non serializable objects** such as `HashMap` or a `World` by using `JsonSerializer`
 
 ## What NEntity cannot contains ?
 
+As you can only store serializable objects, you cannot store (by default) bukkit objects.
+So for example you cannot store a `org.bukkit.World` object as a World is not serializable and actually contains multiple references of your server context. However it is actually possible to save a `World` object with NDatabase using custom serializer, see next section.
+
 ## Custom JSON serializer for bukkit objects
 
-## Data model <-> Bukkit Domain separation
+If you want to store a complex object such as a `org.bukkit.World`, you can write a custom `serializer` and `deserializer` and NDatabase will use them automatically.
+> Let's see how we can store a World object in our NEntity !
