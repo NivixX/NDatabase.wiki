@@ -14,6 +14,7 @@ PlayerData
 ---score
 *-DiscordId
 ```
+We want to index `DiscordId` and statistic's `score`
 ![MySQL denormalization](https://i.imgur.com/VfFaY5w.png)
 
 When you add the `@Indexed` annotation to a field of your `NEntity`. NDatabase will denormalize your field into an additional column using `GENERATED COLUMNS` (or virtual columns), these new columns are indexed so you can query them efficiently.
