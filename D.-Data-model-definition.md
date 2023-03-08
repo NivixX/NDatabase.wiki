@@ -13,7 +13,7 @@ public class PlayerData extends NEntity<UUID> {
     public PlayerStatsDTO() { }
 }
 ```
-**To define your table name** (or collection name), you have to add the `@NDtable` annotation and specify a name.
+**To define your table name** (or collection name), you have to add the `@NTable` annotation and specify a name.
 
 NDatabase will use the JSON format to encode and decode your NEntity, and you can specify the key of your json field with `@JsonProperty`. I recommend you to always use the annotation because if you want to change your variable name, NDatabase will be able to decode by using the specified name inside the annotation.
 
