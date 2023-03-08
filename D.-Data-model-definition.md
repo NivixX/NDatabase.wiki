@@ -22,7 +22,15 @@ If you need index, you can add `@Indexed` above your desired field, read more ab
 Finally, you have to create a default constructor which will be used by the framework.
 
 ## What NEntity can contains ?
+Key-value store and document oriented database are way less strict regarding the data structure. In short, you can store anything inside your NEntity as long are your attributes are `serializable`.
+
+* **Primitive types** such as `int`, `short`, String, ...
+* **Embedded objects**: you can store another objects or sub-objects inside your NEntity
+* `List` of objects (everything will be converted into a json array)
+* **Complex non serializable objects** by using JsonSerializer
 
 ## What NEntity cannot contains ?
 
 ## Data model <-> Bukkit Domain separation
+
+## Custom JSON serializer for bukkit objects
