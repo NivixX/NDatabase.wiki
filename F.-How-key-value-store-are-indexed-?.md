@@ -8,11 +8,11 @@ But if you use a **relational database** such as MySQL, the data structure doesn
 Lets say you have a `NEntity` with this data structure :
 ```
 PlayerData
-|-Statistics
+*-Statistics
 ---kill
 ---death
 ---score
-|-DiscordId
+*-DiscordId
 ```
 ![MySQL denormalization](https://i.imgur.com/VfFaY5w.png)
 
