@@ -38,3 +38,39 @@ So for example you cannot store a `org.bukkit.World` object as a World is not se
 
 If you want to store a complex object such as a `org.bukkit.World`, you can write a custom `serializer` and `deserializer` and NDatabase will use them automatically.
 > Let's see how we can store a World object in our NEntity !
+
+**Write a serializer**
+```java
+public class WorldSerializer extends JsonSerializer<World> {
+
+    @Override
+    public void serialize(World bukkitWorld,
+                          JsonGenerator jsonGenerator,
+                          SerializerProvider serializerProvider) throws IOException {
+        jsonGenerator.writeStartObject();
+        jsonGenerator.writeStringField("worldName", bukkitWorld.getName());
+        jsonGenerator.writeEndObject();
+    }
+
+}
+```
+With this custom serializer a Bukkit world will output the following json string : `{"worldName":"world"}`
+
+**Write a deserializer**
+```java
+public class WorlDeserializer extends JsonDeserializer<World> {
+
+    @Override
+    public World deserialize(JsonParser parser, DeserializationContext ctxt) throws IOException {
+        JsonNode node = parser.getCodec().readTree(parser);
+        String worldName = node.get("worldName").asText();
+
+        return Bukkit.getWorld(worldName);
+    }
+}
+```
+This custom deserializer read your json, extract the worldName and retrieve the bukkit world and return it
+
+**Final step**
+finally, you can add a World object in your NEntity and specify your serializer and deserializer !
+```java
