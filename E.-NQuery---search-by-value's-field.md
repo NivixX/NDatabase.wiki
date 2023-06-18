@@ -47,7 +47,7 @@ repository.findOne(NQuery.predicate("$.discordId == 3432487284963298"));
 
 > Example 2 : Get best players, which have score >= 100 or a specific discord id
 ```java
-List<PlayerData > bestPlayers = repository.find(NQuery.predicate("$.statistics.score >= 100 || $.discordId = 3432487284963298"));
+List<PlayerData > bestPlayers = repository.find(NQuery.predicate("$.statistics.score >= 100 || $.discordId == 3432487284963298"));
 ```
 
 Your `NQuery` is actually a Boolean expression in the same fashion as in Java
