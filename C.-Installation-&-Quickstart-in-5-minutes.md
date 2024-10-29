@@ -70,7 +70,7 @@ allprojects {
     }
 }
 dependencies {
-        implementation 'com.github.NivixX.NDatabase:ndatabase-api:1.0.0'
+    compileOnly 'com.github.NivixX.NDatabase:ndatabase-api:1.0.0'
 }
 ```
 
@@ -92,7 +92,9 @@ dependencies {
     <groupId>com.github.NivixX.NDatabase</groupId>
     <artifactId>ndatabase-api</artifactId>
     <version>1.0.0</version>
+    <scope>provided</scope>
 </dependency>
+
 ```
 
 </details>
