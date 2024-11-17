@@ -132,7 +132,7 @@ I recommend you to check the [Data model design best practices](#async-to-sync) 
 ### It's done and ready to use !
 
 ```java
-Repository<UUID, PlayerStats> repository = NDatabase.api().getOrCreateRepository(PlayerStats.class);
+Repository<UUID, PlayerStatsDTO> repository = NDatabase.api().getOrCreateRepository(PlayerStats.class);
 ```
 
 You can now use your `repository` for all your CRUD operations and queries. You don't have to create any repository class yourself.
